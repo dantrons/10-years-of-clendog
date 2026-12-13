@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Roast of Mark — 10-Year Wrapped (2016–2026)</title>
+<style>
+  :root {
+    --sp-green: #1DB954;
+    --sp-black: #121212;
+    --sp-dark: #181818;
+    --sp-white: #FFFFFF;
+    --sp-muted: rgba(255,255,255,0.78);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    width: 100%;
+    background: #0a0a0a;
+    color: var(--sp-white);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    max-height: 860px;
+    background: var(--sp-black);
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.85);
+  }
+  @media (min-width: 500px) {
+    .stage {
+      height: 92vh;
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+  }
+
+  /* Progress Bars */
+  .progress-wrap {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    gap: 4px;
+    z-index: 30;
+  }
+  .prog-seg {
+    flex: 1;
+    height: 3.5px;
+    background: rgba(255,255,255,0.28);
+    border-radius: 99px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+  .prog-seg.done .prog-fill { width: 100%; }
+  .prog-seg.active .prog-fill { width: 100%; background: #1DB954; }
+
+  /* Header Bar */
+  .top-meta {
+    position: absolute;
+    top: 24px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 30;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    pointer-events: none;
+  }
+  .badge-pill {
+    background: rgba(0,0,0,0.38);
+    backdrop-filter: blur(8px);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+
+  /* Slides */
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 64px 22px 76px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .slide::-webkit-scrollbar { display: none; }
+  .slide.active {
+    display: flex;
+    animation: fadeSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Ambient Orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .slide > *:not(.orb) { position: relative; z-index: 2; }
+
+  /* Typography */
+  .kicker {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.9;
+  }
+  h1 {
+    font-size: 38px;
+    line-height: 1.02;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 27px;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  p.lead {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--sp-muted);
+    margin-bottom: 16px;
+  }
+  .big-num {
+    font-size: 56px;
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin: 6px 0 8px;
+  }
+
+  /* Cards & Receipts */
+  .glass {
+    background: rgba(0,0,0,0.34);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    backdrop-filter: blur(10px);
+  }
+  .quote-card {
+    background: rgba(0,0,0,0.42);
+    border-left: 4px solid #1DB954;
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+  }
+  .quote-card.warn { border-left-color: #FF4D6D; }
+  .quote-card.gold { border-left-color: #FFD166; }
+  .quote-card.cyan { border-left-color: #00E5FF; }
+  .q-meta {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.72;
+    margin-bottom: 4px;
+  }
+  .q-text {
+    font-size: 14px;
+    line-height: 1.38;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* WhatsApp Bubbles */
+  .wa-box {
+    background: rgba(11, 20, 26, 0.78);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .wa-msg {
+    background: #202c33;
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 13px;
+    line-height: 1.35;
+    max-width: 92%;
+  }
+  .wa-msg.mark {
+    background: #005c4b;
+    align-self: flex-end;
+  }
+  .wa-msg.sys {
+    background: rgba(255,209,102,0.18);
+    color: #FFD166;
+    align-self: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid rgba(255,209,102,0.35);
+  }
+  .wa-who {
+    font-size: 11px;
+    font-weight: 800;
+    color: #53bdeb;
+    margin-bottom: 2px;
+  }
+  .wa-msg.mark .wa-who { color: #a7f3d0; }
+
+  /* Stat Grid */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: rgba(0,0,0,0.36);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .stat-val {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+
+  /* Mini Bar Chart */
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 86px;
+    padding-top: 10px;
+  }
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar-stick {
+    width: 100%;
+    border-radius: 5px 5px 2px 2px;
+    background: rgba(255,255,255,0.32);
+    min-height: 4px;
+  }
+  .bar-stick.peak { background: #1DB954; }
+  .bar-yr {
+    font-size: 9px;
+    margin-top: 4px;
+    opacity: 0.75;
+    font-weight: 700;
+  }
+
+  /* Horizontal Leaderboard */
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .lb-name { width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-track {
+    flex: 1;
+    height: 12px;
+    background: rgba(255,255,255,0.14);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .lb-fill { height: 100%; border-radius: 99px; background: rgba(255,255,255,0.45); }
+  .lb-fill.top { background: #FFD166; }
+  .lb-val { width: 32px; text-align: right; font-weight: 900; }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+  .chip {
+    background: rgba(0,0,0,0.42);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  /* Rename list */
+  .rename-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    font-size: 13px;
+  }
+  .rename-item:last-child { border-bottom: none; }
+  .rename-date { font-size: 11px; opacity: 0.7; font-weight: 700; white-space: nowrap; }
+
+  /* Slide Gradients */
+  .s1  { background: linear-gradient(155deg, #1DB954 0%, #0d5c2a 48%, #121212 100%); }
+  .s2  { background: linear-gradient(155deg, #1e1b4b 0%, #4338ca 55%, #0f172a 100%); }
+  .s3  { background: linear-gradient(155deg, #1877F2 0%, #0c356a 55%, #111827 100%); }
+  .s4  { background: linear-gradient(155deg, #991b1b 0%, #dc2626 42%, #18181b 100%); }
+  .s5  { background: linear-gradient(155deg, #be185d 0%, #ec4899 45%, #1f1024 100%); }
+  .s6  { background: linear-gradient(155deg, #b45309 0%, #f59e0b 45%, #1c1917 100%); }
+  .s7  { background: linear-gradient(155deg, #047857 0%, #10b981 48%, #06281e 100%); }
+  .s8  { background: linear-gradient(155deg, #6d28d9 0%, #a855f7 48%, #1a0b2e 100%); }
+  .s9  { background: linear-gradient(155deg, #b91c1c 0%, #ea580c 48%, #1c1917 100%); }
+  .s10 { background: linear-gradient(155deg, #0f766e 0%, #14b8a6 45%, #0b1f22 100%); }
+  .s11 { background: linear-gradient(155deg, #0077b6 0%, #00b4d8 48%, #071929 100%); }
+  .s12 { background: linear-gradient(155deg, #7c2d12 0%, #f97316 48%, #18181b 100%); }
+  .s13 { background: linear-gradient(155deg, #3730a3 0%, #7e22ce 50%, #111827 100%); }
+  .s14 { background: linear-gradient(155deg, #1DB954 0%, #111827 52%, #000000 100%); }
+
+  /* Tap Navigation Zones */
+  .nav-zones {
+    position: absolute;
+    inset: 60px 0 70px 0;
+    display: flex;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .zone-left, .zone-right {
+    flex: 1;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  /* Bottom Controls */
+  .controls {
+    position: absolute;
+    bottom: 14px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 30;
+  }
+  .btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn.primary {
+    background: #1DB954;
+    color: #000;
+    border-color: #1DB954;
+  }
+  .counter {
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 0.78;
+    letter-spacing: 0.08em;
+  }
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 35;
+  }
+  .action-row .btn { flex: 1; text-align: center; padding: 12px; }
+  .toast {
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1DB954;
+    color: #000;
+    font-weight: 900;
+    font-size: 12.5px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 40;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="progress-wrap" id="progress"></div>
+  <div class="top-meta">
+    <span class="badge-pill">THE BOYS... WRAPPED</span>
+    <span class="badge-pill">10-YEAR ROAST</span>
+  </div>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide s1 active">
+    <div class="orb" style="width:260px;height:260px;background:#FFD166;top:-60px;right:-60px;"></div>
+    <div class="kicker">2016 – 2026 • SPECIAL EDITION</div>
+    <h1>The Roast of Mark</h1>
+    <p class="lead">Ten years of <strong>Mark McLennan</strong> — aka <em>Klendog</em>, <em>Macca</em>, <em>Big Dog</em> &amp; <em>The Swordsman</em>. Dropping 5 days before his Dec 18 birthday.</p>
+    <div class="glass">
+      <div class="q-meta">⚠️ WARNING: 100% VERIFIED RECEIPTS</div>
+      <div class="q-text">4,478 messages combed through. Facebook links counted. Side-group leaks revisited. Multis audited.</div>
+    </div>
+    <div class="chips">
+      <span class="chip">📱 #1 Facebook Spammer</span>
+      <span class="chip">🏉 Flounder Cup Dictator</span>
+      <span class="chip">🍯 Poocasso Leak</span>
+      <span class="chip">🤑 Coined Nuggibets</span>
+    </div>
+    <p class="lead" style="font-size:13px;margin-top:6px;">Tap the right side or press <strong>Next</strong> to begin the roast →</p>
+  </section>
+
+  <!-- SLIDE 2: BY THE NUMBERS -->
+  <section class="slide s2">
+    <div class="orb" style="width:240px;height:240px;background:#1DB954;bottom:-40px;left:-50px;"></div>
+    <div class="kicker">THE KLENDOG DOSSIER</div>
+    <h2>4,478 messages of surgical pot-stirring</h2>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-val">#9</div>
+        <div class="stat-lbl">All-Time Rank (#5 in 2026)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">27,846</div>
+        <div class="stat-lbl">Words Typed (7.3/msg)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">8:00 PM</div>
+        <div class="stat-lbl">Peak Hour (601 msgs)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">638 / 181</div>
+        <div class="stat-lbl">Media / Links Dropped</div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="q-meta">MESSAGES PER YEAR (PEAK: 2019 — 726 MSGS)</div>
+      <div class="bars" id="yearBars"></div>
+    </div>
+    <p class="lead" style="font-size:13px;margin-bottom:0;">Short, sharp 7-word drive-bys from the couch between 7 PM and 9 PM — then disappears before anyone can clap back.</p>
+  </section>
+
+  <!-- SLIDE 3: FACEBOOK BOOMER KING -->
+  <section class="slide s3">
+    <div class="orb" style="width:240px;height:240px;background:#FFD166;top:40px;right:-60px;"></div>
+    <div class="kicker">UNCONTESTED CHAMPION</div>
+    <h2>#1 Facebook Link Spammer — by more than double</h2>
+    <div class="big-num" style="color:#FFD166;">74 Links</div>
+    <div class="glass">
+      <div class="q-meta">ALL-TIME FACEBOOK LINKS SHARED</div>
+      <div class="lb-row"><span class="lb-name">Mark McLennan</span><div class="lb-track"><div class="lb-fill top" style="width:100%"></div></div><span class="lb-val">74</span></div>
+      <div class="lb-row"><span class="lb-name">Dom Mayhem</span><div class="lb-track"><div class="lb-fill" style="width:46%"></div></div><span class="lb-val">34</span></div>
+      <div class="lb-row"><span class="lb-name">Julian</span><div class="lb-track"><div class="lb-fill" style="width:39%"></div></div><span class="lb-val">29</span></div>
+      <div class="lb-row"><span class="lb-name">Tyson James</span><div class="lb-track"><div class="lb-fill" style="width:35%"></div></div><span class="lb-val">26</span></div>
+      <div class="lb-row"><span class="lb-name">Luke Kelly</span><div class="lb-track"><div class="lb-fill" style="width:27%"></div></div><span class="lb-val">20</span></div>
+    </div>
+    <div class="quote-card gold">
+      <div class="q-meta">DANTRONS • MAR 23, 2022</div>
+      <div class="q-text">"I've given up on tech support for McLennans 😂"</div>
+    </div>
+    <p class="lead" style="font-size:13px;margin-bottom:0;">His 2nd most distinctive word in the entire chat is literally <code>mibextid</code> (25.7× group average).</p>
+  </section>
+
+  <!-- SLIDE 4: 2017 WHATSAPP LEAK SCANDAL -->
+  <section class="slide s4">
+    <div class="orb" style="width:240px;height:240px;background:#FF4D6D;top:-40px;left:-40px;"></div>
+    <div class="kicker">SCANDAL #1 • AUG 6, 2017</div>
+    <h2>The WhatsApp Leak &amp; "Poocasso" Alibi</h2>
+    <p class="lead">The Sunday morning Mark got hauled before the boys' tribunal for allegedly showing his missus the WhatsApp chat.</p>
+    <div class="wa-box">
+      <div class="wa-msg"><div class="wa-who">Ryan Carr • 9:33 AM</div>I believe Mark has a confession. Wanna explain yourself mate????</div>
+      <div class="wa-msg"><div class="wa-who">Luke Kelly • 11:24 AM</div>Rumours have it that he has been showing Whatsapp tp his new missus</div>
+      <div class="wa-msg"><div class="wa-who">Ryan Carr • 11:34 AM</div>1 week suspension. And another week to think about it</div>
+      <div class="wa-msg mark"><div class="wa-who">Mark McLennan • 11:40 AM</div>The only thing she has seen is the Poocasso side group that me, Dom, adz and Pricey have. It's hardly exciting news</div>
+      <div class="wa-msg"><div class="wa-who">Dom Mayhem • 2:35 PM</div>😂😂 out of all things to show her</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: HENRY FORD OF LOVE -->
+  <section class="slide s5">
+    <div class="orb" style="width:260px;height:260px;background:#f472b6;bottom:-40px;right:-40px;"></div>
+    <div class="kicker">THE SWORDSMAN ERA (2017–2022)</div>
+    <h2>The Henry Ford of Love</h2>
+    <p class="lead">Before domestic bliss, Klendog's dating output was treated like an industrial manufacturing benchmark.</p>
+    <div class="quote-card">
+      <div class="q-meta">DANTRONS • APR 24, 2017</div>
+      <div class="q-text">"Mark do you manage to get to your floor without making a tinder match?"</div>
+    </div>
+    <div class="quote-card gold">
+      <div class="q-meta">DANTRONS • APR 28, 2018</div>
+      <div class="q-text">"😂😂 Mark McLennan is the Henry Ford of love"</div>
+    </div>
+    <div class="quote-card warn">
+      <div class="q-meta">DANTRONS • DEC 18, 2018 (MARK'S BIRTHDAY)</div>
+      <div class="q-text">"I'm not wishing a happy birthday to anyone with under 600 career scalps @Mark McLennan"</div>
+    </div>
+    <div class="quote-card cyan">
+      <div class="q-meta">MITCH COLE • OCT 3, 2021</div>
+      <div class="q-text">"If only chasing pouch was a sport . Mclennan🏅"</div>
+    </div>
+    <div class="quote-card">
+      <div class="q-meta">FAT • JUN 9, 2022</div>
+      <div class="q-text">"@Mark McLennan blink twice if you need to be rescued...... not to late for the Swordsman 2.0 to get back on the market"</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: VEGAS 2020 BUCKS TO DAD ERA -->
+  <section class="slide s6">
+    <div class="orb" style="width:240px;height:240px;background:#fbbf24;top:-40px;right:-40px;"></div>
+    <div class="kicker">IMPECCABLE TIMING</div>
+    <h2>Booked a Vegas Bucks for Peak COVID</h2>
+    <p class="lead">Out of every month in human history, Mark locked in Las Vegas for <strong>June 2020</strong>.</p>
+    <div class="quote-card gold">
+      <div class="q-meta">LUKE KELLY • OCT 1, 2019</div>
+      <div class="q-text">"Boys, Vegas June 2020. All invited. Who is keen? Mark's bucks"</div>
+    </div>
+    <div class="quote-card warn">
+      <div class="q-meta">LUKE KELLY • JAN 13, 2022</div>
+      <div class="q-text">"I'll sure I have plenty of ciggies for Mark's infamous bucks in 2032"</div>
+    </div>
+    <div class="quote-card">
+      <div class="q-meta">JULIAN • SEP 8, 2023 (ON BECOMING A DAD)</div>
+      <div class="q-text">"Na na na imagine klendogs son turns to be a vegan who plays the flute or something 😂😂😂😂"</div>
+    </div>
+    <div class="quote-card cyan">
+      <div class="q-meta">RYAN CARR • APR 12, 2026</div>
+      <div class="q-text">"Just saw Macca has a baby. He’d want some serious bearings in his pram with all the walking he does 🤣🤣"</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: FOOTY TIPPING DICTATOR -->
+  <section class="slide s7">
+    <div class="orb" style="width:250px;height:250px;background:#34d399;bottom:-50px;left:-40px;"></div>
+    <div class="kicker">THE FLOUNDER CUP COMMISSIONER</div>
+    <h2>Footy Tipping Dictator &amp; Annual Poet</h2>
+    <p class="lead">Every March, Mark puts on his blazer, drops an unhinged NRL season kickoff speech, and hunts the boys for $100 using their full government names.</p>
+    <div class="quote-card">
+      <div class="q-meta">MARK • MAR 12, 2019</div>
+      <div class="q-text">"Righto lads... the off season is finally over and the sweet, fermented smell of rugby league, testicle sweat and dencorub is back wafting into the nostrils."</div>
+    </div>
+    <div class="quote-card gold">
+      <div class="q-meta">MARK • MAR 6, 2020</div>
+      <div class="q-text">"...I am getting some serious movement in the groin area at the thought of hearing the great Ray 'Rabbits' Warren’s voice on our airways again"</div>
+    </div>
+    <div class="quote-card warn">
+      <div class="q-meta">TYSON JAMES • MAY 17, 2018</div>
+      <div class="q-text">"Just got locked out of the tipping @Mark McLennan what the fuck isn't even kickoff"</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: CHIEF PUGGET ANTAGONIST & VANDAL -->
+  <section class="slide s8">
+    <div class="orb" style="width:240px;height:240px;background:#c084fc;top:-30px;right:-40px;"></div>
+    <div class="kicker">GROUP CHAT VANDALISM</div>
+    <h2>Chief "Pugget" Troll &amp; 8× Group Renamer</h2>
+    <p class="lead">Mark used the word <strong>"Pugget" 26 times</strong> (52.5× the group average), changed the group icon 5 times, and hijacked the group name 8 times — including coining its greatest era:</p>
+    <div class="glass">
+      <div class="rename-item"><strong>Gills Winter Wonderland</strong><span class="rename-date">Jul 2019</span></div>
+      <div class="rename-item"><strong>Nuggets Tear Ceremony</strong><span class="rename-date">Dec 18, 2019 (his bday!)</span></div>
+      <div class="rename-item"><strong>Lukas RV Travelodge Diary</strong> → fixed 0 mins later to <strong>Travelodge RV</strong><span class="rename-date">Apr 2020</span></div>
+      <div class="rename-item"><strong>Nuggets Sex Life Diaries</strong> → 12 mins later <strong>Towelling Diaries</strong><span class="rename-date">May 2020</span></div>
+      <div class="rename-item" style="color:#FFD166;"><strong>Nuggibets MAGA Payouts 🤑</strong><span class="rename-date">Nov 5, 2020</span></div>
+      <div class="rename-item"><strong>Nug &amp; Gills Obesity Diary</strong><span class="rename-date">Jan 2022</span></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: THE 3-MINUTE CUMMO PANIC -->
+  <section class="slide s9">
+    <div class="orb" style="width:240px;height:240px;background:#fb923c;bottom:-50px;right:-50px;"></div>
+    <div class="kicker">SCANDAL #2 • MAY 13, 2022</div>
+    <h2>The 3-Minute Adam Cummings Panic</h2>
+    <p class="lead">Right after the Terra/Luna crypto crash, the boys joked about adding Cummo for the day. Mark actually pulled the trigger — then immediately got cold feet.</p>
+    <div class="wa-box">
+      <div class="wa-msg sys">8:08 AM — Mark McLennan added Adam Cummings</div>
+      <div class="wa-msg mark"><div class="wa-who">Mark McLennan • 8:08 AM</div>👋🏼👋🏼 @Adam Cummings</div>
+      <div class="wa-msg sys">8:11 AM — Mark McLennan removed Adam Cummings</div>
+      <div class="wa-msg"><div class="wa-who">Dom Mayhem • 8:12 AM</div>That was almost over as quick as Jules crypto career</div>
+    </div>
+    <div class="glass">
+      <div class="q-meta">TOTAL GUEST TENURE</div>
+      <div class="q-text"><strong>180 seconds.</strong> Zero messages from Cummo. Maximum chaos from Mark.</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CUT & PASTE CONSPIRACY THEORIST -->
+  <section class="slide s10">
+    <div class="orb" style="width:240px;height:240px;background:#2dd4bf;top:-40px;left:-40px;"></div>
+    <div class="kicker">FACEBOOK RESEARCH DEPARTMENT</div>
+    <h2>The Cut-&amp;-Paste Conspiracy Theorist</h2>
+    <p class="lead">March 2020 hit and Mark went straight to Facebook chain-letters for breaking epidemiology.</p>
+    <div class="quote-card cyan">
+      <div class="q-meta">MARK • MAR 26, 2020</div>
+      <div class="q-text">"The corona Virus travelled entire world from Wuhan but it did not reach Beijing and Shanghai... can anybody put light? Looks So Logical..."</div>
+    </div>
+    <div class="quote-card gold">
+      <div class="q-meta">DANTRONS • MAR 27, 2020</div>
+      <div class="q-text">"Love Mark the conspiracy theorist 🤣🤣"</div>
+    </div>
+    <div class="quote-card">
+      <div class="q-meta">MARK • MAR 27, 2020</div>
+      <div class="q-text">"Knew you’d like that one boy 😂 Cut &amp; Paste special... makes sense to me 🤷🏼‍♂️"</div>
+    </div>
+    <div class="quote-card warn">
+      <div class="q-meta">LUKE KELLY • MAR 31, 2023</div>
+      <div class="q-text">"Mark just won a seat in NSW parliament for One Nation"</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: CURSED MULTIS & SHARKS MELTDOWNS -->
+  <section class="slide s11">
+    <div class="orb" style="width:260px;height:260px;background:#38bdf8;bottom:-40px;right:-40px;"></div>
+    <div class="kicker">UP UP CRONULLA (AND DOWN DOWN SPORTSBET)</div>
+    <h2>Cursed Multis &amp; Sharks Meltdowns</h2>
+    <div class="quote-card cyan">
+      <div class="q-meta">MARK • OCT 1, 2017</div>
+      <div class="q-text">"I’m deleting my Sportsbet account now" <span style="opacity:0.7;">(narrator: he did not)</span></div>
+    </div>
+    <div class="quote-card gold">
+      <div class="q-meta">GAVIN WILLIAMS • OCT 1, 2017</div>
+      <div class="q-text">"If one of the Mclennan boys told me the sun wasn't coming up tomorrow I'd have a 5er on it"</div>
+    </div>
+    <div class="quote-card warn">
+      <div class="q-meta">MARK • JUL 19, 2019</div>
+      <div class="q-text">"The sharks have to be the dumbest, most ill disciplined deadshits I’ve ever fucking watched... fuck me dead!!!"</div>
+    </div>
+    <div class="quote-card">
+      <div class="q-meta">JULIAN • APR 24, 2021</div>
+      <div class="q-text">"klendogs [tv] wore an empty bottle of red 😂😂😂"</div>
+    </div>
+    <div class="quote-card cyan">
+      <div class="q-meta">DANTRONS • FEB 3, 2022</div>
+      <div class="q-text">"Following Mark's multis should be on the list too"</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: VOCABULARY & EMOJI AURA -->
+  <section class="slide s12">
+    <div class="orb" style="width:240px;height:240px;background:#fb923c;top:-30px;right:-30px;"></div>
+    <div class="kicker">THE KLENDOG LEXICON</div>
+    <h2>How to speak fluent Macca</h2>
+    <div class="glass">
+      <div class="q-meta">TOP EMOJIS (ALL-TIME)</div>
+      <div style="font-size:22px;letter-spacing:4px;margin-top:4px;">😂 <small style="font-size:12px;">1,164</small> &nbsp; 👌🏼 <small style="font-size:12px;">221</small> &nbsp; 🤣 <small style="font-size:12px;">158</small> &nbsp; 👏🏼 <small style="font-size:12px;">80</small> &nbsp; 😳 <small style="font-size:12px;">64</small></div>
+    </div>
+    <div class="glass">
+      <div class="q-meta">SIGNATURE CATCHPHRASES</div>
+      <div class="chips" style="margin:6px 0 0;">
+        <span class="chip">"yeh" (185×)</span>
+        <span class="chip">"keen" (77×)</span>
+        <span class="chip">"lads" (56×)</span>
+        <span class="chip">"mannn" (32×)</span>
+        <span class="chip">"hectic" (30×)</span>
+        <span class="chip">"pugget" (26×)</span>
+        <span class="chip">"thoughts?" (16×)</span>
+      </div>
+    </div>
+    <p class="lead" style="font-size:13.5px;margin-top:6px;">Also leads the chat in calling out mates by their <strong>full government names</strong> (<em>Gavin Williams</em>, <em>Tyson James</em>, <em>Luke Kelly</em>) like a Menai high school principal.</p>
+  </section>
+
+  <!-- SLIDE 13: HALL OF SHAME ONE-LINERS -->
+  <section class="slide s13">
+    <div class="orb" style="width:250px;height:250px;background:#a855f7;bottom:-50px;left:-40px;"></div>
+    <div class="kicker">MISCELLANEOUS RECEIPTS</div>
+    <h2>The Klendog Hall of Shame</h2>
+    <div class="quote-card gold">
+      <div class="q-meta">TYSON JAMES • APR 25, 2018</div>
+      <div class="q-text">"Good head of hair don't be jealous @Mark McLennan"</div>
+    </div>
+    <div class="quote-card warn">
+      <div class="q-meta">CHRIS MCLENNAN • JUN 1, 2021</div>
+      <div class="q-text">"Fuck he had the worst road rage I’ve ever seen, I think that’s where me and @Mark McLennan get it from 😂"</div>
+    </div>
+    <div class="quote-card">
+      <div class="q-meta">LUKE KELLY • JUN 20, 2022</div>
+      <div class="q-text">"The Mclennan superspreader event claims another. I feel like I've been hit by a freight train"</div>
+    </div>
+    <div class="quote-card cyan">
+      <div class="q-meta">MARK (COMPLETELY UNPROMPTED) • FEB 14, 2025</div>
+      <div class="q-text">"Yeh we had a poo bandit at large for about 3-4 months when I worked at Sydney Uni..."</div>
+    </div>
+    <div class="quote-card gold">
+      <div class="q-meta">MARK'S MARINE BIOLOGY • JAN 19, 2026</div>
+      <div class="q-text">"These Sharks have been planning these attacks for over 350 years since they were born"</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: FINAL SHAREABLE SUMMARY CARD -->
+  <section class="slide s14">
+    <div class="orb" style="width:280px;height:280px;background:#1DB954;top:-60px;right:-60px;"></div>
+    <div class="kicker">YOUR 10-YEAR PERSONA</div>
+    <h1 style="font-size:32px;">The Facebook-Forwarding Tipping Dictator</h1>
+    <div class="glass" style="border-color:rgba(29,185,84,0.5);">
+      <div class="rename-item"><span>Messages (2016–2026)</span><strong>4,478 (#9 All-Time)</strong></div>
+      <div class="rename-item"><span>Facebook Links Dropped</span><strong>74 (#1 by 2.2×)</strong></div>
+      <div class="rename-item"><span>Signature Move</span><strong>Add &amp; Kick in 3 Mins</strong></div>
+      <div class="rename-item"><span>Greatest Legacy</span><strong>Coined Nuggibets 🤑</strong></div>
+      <div class="rename-item"><span>Peak Scandal</span><strong>Poocasso Side-Group Leak</strong></div>
+    </div>
+    <p class="lead" style="font-size:14px;color:#fff;margin-bottom:4px;">Happy early birthday for <strong>December 18</strong>, Big Dog 🎂🍻 — never change, and please stop sending <code>mibextid</code> links.</p>
+    <div class="action-row">
+      <button class="btn primary" onclick="copySummary()">📋 Copy Roast Card</button>
+      <button class="btn" onclick="goTo(0)">↺ Replay</button>
+    </div>
+  </section>
+
+  <!-- Tap Zones -->
+  <div class="nav-zones">
+    <div class="zone-left" onclick="prevSlide()" aria-label="Previous slide"></div>
+    <div class="zone-right" onclick="nextSlide()" aria-label="Next slide"></div>
+  </div>
+
+  <!-- Bottom Controls -->
+  <div class="controls">
+    <button class="btn" id="prevBtn" onclick="prevSlide()">← Back</button>
+    <span class="counter" id="counter">1 / 14</span>
+    <button class="btn primary" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </div>
+
+  <div class="toast" id="toast">Copied summary to clipboard!</div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progressEl = document.getElementById('progress');
+  const counterEl = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+
+  // Build progress segments
+  slides.forEach((_, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'prog-seg';
+    seg.innerHTML = '<div class="prog-fill"></div>';
+    seg.onclick = () => goTo(i);
+    progressEl.appendChild(seg);
+  });
+
+  // Build yearly bar chart on Slide 2
+  const yearly = [
+    ['16', 9], ['17', 594], ['18', 700], ['19', 726], ['20', 618],
+    ['21', 397], ['22', 401], ['23', 370], ['24', 249], ['25', 228], ['26', 186]
+  ];
+  const maxY = Math.max(...yearly.map(d => d[1]));
+  const barsEl = document.getElementById('yearBars');
+  yearly.forEach(([yr, val]) => {
+    const pct = Math.max(6, Math.round((val / maxY) * 100));
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    col.innerHTML = `<div class="bar-stick ${val === maxY ? 'peak' : ''}" style="height:${pct}%" title="20${yr}: ${val} msgs"></div><div class="bar-yr">${yr}</div>`;
+    barsEl.appendChild(col);
+  });
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    Array.from(progressEl.children).forEach((seg, i) => {
+      seg.classList.toggle('done', i < current);
+      seg.classList.toggle('active', i === current);
+    });
+    counterEl.textContent = `${current + 1} / ${slides.length}`;
+    prevBtn.style.opacity = current === 0 ? '0.35' : '1';
+    nextBtn.textContent = current === slides.length - 1 ? 'Replay ↺' : 'Next →';
+  }
+
+  function goTo(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    render();
+  }
+  function nextSlide() {
+    current = current < slides.length - 1 ? current + 1 : 0;
+    render();
+  }
+  function prevSlide() {
+    if (current > 0) { current--; render(); }
+  }
+
+  // Keyboard & swipe support
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+  let touchX = null;
+  document.getElementById('stage').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('stage').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) { dx < 0 ? nextSlide() : prevSlide(); }
+    touchX = null;
+  }, { passive: true });
+
+  function copySummary() {
+    const txt = `🔥 THE ROAST OF MARK (10-YEAR WRAPPED: 2016–2026)\n• 4,478 messages (#9 all-time, #5 in 2026)\n• #1 Facebook link spammer (74 links — 2.2× #2)\n• Scandal #1: 2017 Poocasso side-group leak alibi\n• Scandal #2: Added & panic-kicked Cummo in 3 mins\n• Legacy: Coined "Nuggibets MAGA Payouts 🤑" & "Pugget" (26×)\n• Persona: The Facebook-Forwarding Tipping Dictator\nHappy early birthday for Dec 18, Klendog 🎂🍻`;
+    navigator.clipboard?.writeText(txt).then(() => {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>
